@@ -123,7 +123,9 @@ def render(commodities: dict, search_query: str = ""):
             price_badge = ""
 
         vol_suffix = "  ·  ⚠ Prices jumping" if r["_volatility_flag"] else ""
-        with st.expander(f"{r['Commodity']}  ·  {pct_str}  ·  {SIGNAL_LABEL[sig]}{vol_suffix}"):
+        # Eggs' title is drawn a bit larger -- see .st-key-egg-row in styles.py
+        row = st.container(key="egg-row") if r["Commodity"] == "Eggs" else st.container()
+        with row, st.expander(f"{r['Commodity']}  ·  {pct_str}  ·  {SIGNAL_LABEL[sig]}{vol_suffix}"):
             st.markdown(price_badge, unsafe_allow_html=True)
             as_of = r["_price_as_of"]
             if is_monthly(r["Commodity"]) and as_of[:7].count("-") == 1:

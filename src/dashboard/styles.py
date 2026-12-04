@@ -173,6 +173,7 @@ textarea {
     border-radius: 8px !important;
 }
 [data-testid="stExpander"] summary { color: #FFFFFF !important; }
+.st-key-egg-row [data-testid="stExpander"] summary p { font-size: 1.15rem !important; }
 
 /* ── Tabs ─────────────────────────────────────────────────────── */
 [data-testid="stTabs"] [data-testid="stTab"] {
